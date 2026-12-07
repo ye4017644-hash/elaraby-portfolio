@@ -58,6 +58,17 @@ export interface Dictionary {
         metaLabels: { name: string; field: string; university: string; year: string; focus: string };
         metaValues: { field: string; university: string; year: string; focus: string };
     };
+    studioPass: {
+        badgeLabel: string;
+        statusLabel: string;
+        status: string;
+        timeLabel: string;
+        timeZoneNote: string;
+        emailLabel: string;
+        flipToBack: string;
+        flipToFront: string;
+        flipAria: string;
+    };
     contact: {
         label: string;
         heading: string;
@@ -220,6 +231,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 year: "Third Year",
                 focus: "Front-end Development & Visual Design",
             },
+        },
+        studioPass: {
+            badgeLabel: "ELARABY STUDIO PASS",
+            statusLabel: "CURRENT STATUS",
+            status: "STUDYING & BUILDING",
+            timeLabel: "LOCAL TIME · CHEBOKSARY",
+            timeZoneNote: "MSK · UTC+3",
+            emailLabel: "DIRECT EMAIL",
+            flipToBack: "FLIP FOR DETAILS ↻",
+            flipToFront: "FLIP TO PORTRAIT ↻",
+            flipAria: "Flip ELARABY Studio Pass card",
         },
         contact: {
             label: "05 / CONTACT",
@@ -398,6 +420,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 focus: "تطوير الواجهات الأمامية والتصميم البصري",
             },
         },
+        studioPass: {
+            badgeLabel: "بطاقة ELARABY",
+            statusLabel: "الحالة الحالية",
+            status: "أدرس وأبني",
+            timeLabel: "التوقيت المحلي · تشيبوكساري",
+            timeZoneNote: "توقيت موسكو · UTC+3",
+            emailLabel: "البريد المباشر",
+            flipToBack: "اقلب للتفاصيل ↻",
+            flipToFront: "العودة للصورة ↻",
+            flipAria: "اقلب بطاقة ELARABY Studio Pass",
+        },
         contact: {
             label: "05 / تواصل",
             heading: "ابدأ مشروعًا أو أرسل استفسارًا مباشرًا.",
@@ -575,6 +608,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 focus: "Фронтенд-разработка и визуальный дизайн",
             },
         },
+        studioPass: {
+            badgeLabel: "ELARABY STUDIO PASS",
+            statusLabel: "ТЕКУЩИЙ СТАТУС",
+            status: "Учусь и создаю",
+            timeLabel: "МЕСТНОЕ ВРЕМЯ · ЧЕБОКСАРЫ",
+            timeZoneNote: "МСК · UTC+3",
+            emailLabel: "ПРЯМАЯ ПОЧТА",
+            flipToBack: "ПЕРЕВЕРНУТЬ ↻",
+            flipToFront: "К ПОРТРЕТУ ↻",
+            flipAria: "Перевернуть карточку ELARABY Studio Pass",
+        },
         contact: {
             label: "05 / Контакты",
             heading: "Начните проект или напишите напрямую.",
@@ -751,6 +795,17 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 year: "Tercer año",
                 focus: "Desarrollo frontend y diseño visual",
             },
+        },
+        studioPass: {
+            badgeLabel: "ELARABY STUDIO PASS",
+            statusLabel: "ESTADO ACTUAL",
+            status: "Estudiando y construyendo",
+            timeLabel: "HORA LOCAL · CHEBOKSARY",
+            timeZoneNote: "MSK · UTC+3",
+            emailLabel: "CORREO DIRECTO",
+            flipToBack: "GIRAR PARA DETALLES ↻",
+            flipToFront: "VOLVER AL RETRATO ↻",
+            flipAria: "Girar la tarjeta ELARABY Studio Pass",
         },
         contact: {
             label: "05 / Contacto",

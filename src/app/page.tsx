@@ -1,10 +1,10 @@
 "use client";
 
 import { HomeShell, StartProjectButton } from "@/components/home-shell";
-import Image from "next/image";
+import { CopyEmailButton } from "@/components/copy-email-button";
 import { ProjectEntry } from "@/components/project-entry";
 import { SiteFooter } from "@/components/site-footer";
-import { CopyEmailButton } from "@/components/copy-email-button";
+import { StudioPass } from "@/components/studio-pass";
 import { useLanguage } from "@/components/language-provider";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/site";
@@ -24,12 +24,12 @@ export default function HomePage() {
         <HomeShell>
             <main>
                 {/* 01 / HERO SECTION */}
-                {/* 01 / HERO SECTION */}
                 <section className="hero-section">
                     <div className="editorial-container">
                         <div className="editorial-grid">
                             <div className="col-2-to-12">
-                                <p className="hero-reveal"
+                                <p
+                                    className="hero-reveal"
                                     style={{
                                         margin: "0 0 16px 0",
                                         fontFamily: "var(--font-geist-mono), monospace",
@@ -42,7 +42,8 @@ export default function HomePage() {
                                 >
                                     {t.hero.eyebrow}
                                 </p>
-                                <h1 className="hero-reveal hero-reveal-delay-1"
+                                <h1
+                                    className="hero-reveal hero-reveal-delay-1"
                                     style={{
                                         margin: 0,
                                         textTransform: "uppercase",
@@ -57,7 +58,8 @@ export default function HomePage() {
                                     <span style={{ display: "block" }}>{t.hero.line2}</span>
                                     <span style={{ display: "block" }}>{t.hero.line3}</span>
                                 </h1>
-                                <p className="hero-reveal hero-reveal-delay-2"
+                                <p
+                                    className="hero-reveal hero-reveal-delay-2"
                                     style={{
                                         margin: "18px 0 0 0",
                                         maxWidth: "640px",
@@ -68,7 +70,8 @@ export default function HomePage() {
                                 >
                                     {t.hero.intro}
                                 </p>
-                                <div className="hero-reveal hero-reveal-delay-3"
+                                <div
+                                    className="hero-reveal hero-reveal-delay-3"
                                     style={{
                                         marginTop: "20px",
                                         display: "flex",
@@ -95,7 +98,8 @@ export default function HomePage() {
                                         {t.hero.viewWork}
                                     </a>
                                 </div>
-                                <div className="hero-reveal hero-reveal-delay-4"
+                                <div
+                                    className="hero-reveal hero-reveal-delay-4"
                                     style={{
                                         marginTop: "24px",
                                         paddingTop: "10px",
@@ -346,7 +350,7 @@ export default function HomePage() {
                                 </div>
                             </div>
 
-                            {/* PORTRAIT */}
+                            {/* STUDIO PASS */}
                             <div
                                 className="col-7-to-12"
                                 style={{
@@ -354,27 +358,7 @@ export default function HomePage() {
                                     paddingTop: "24px",
                                 }}
                             >
-                                <figure style={{ margin: "0 0 24px 0" }}>
-                                    <Image
-                                        src="/portrait.jpg"
-                                        alt="Portrait of Youssef Ehab on the river embankment in Cheboksary, Russia, at night"
-                                        width={1200}
-                                        height={1600}
-                                        className="portrait-img"
-                                    />
-                                    <figcaption
-                                        style={{
-                                            marginTop: "10px",
-                                            fontFamily: "var(--font-geist-mono), monospace",
-                                            fontSize: "11px",
-                                            letterSpacing: "0.14em",
-                                            textTransform: "uppercase",
-                                            color: "var(--muted)",
-                                        }}
-                                    >
-                                        {t.about.caption}
-                                    </figcaption>
-                                </figure>
+                                <StudioPass />
                             </div>
                         </div>
                     </div>
