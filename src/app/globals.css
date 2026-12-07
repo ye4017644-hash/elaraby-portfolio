@@ -492,3 +492,110 @@ html[lang="ar"] .studio-pass-clock {
         visibility: visible;
     }
 }
+
+/* ==========================================================================
+   Blueprint Scroll Rail — Wide Desktop Only (>= 1440px)
+   ========================================================================== */
+
+.scroll-rail {
+    display: none;
+}
+
+@media (min-width: 1440px) {
+    .scroll-rail {
+        display: block;
+        position: fixed;
+        top: 50%;
+        inset-inline-start: 20px;
+        transform: translateY(-50%);
+        width: 132px;
+        /* No z-index here on purpose: the project-brief modal renders after
+           the rail in the DOM (see home-shell.tsx), so it paints above the
+           rail when open. A z-index would float the rail over the modal. */
+    }
+}
+
+.scroll-rail-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-inline-start: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.scroll-rail-btn {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding-block: 6px;
+    padding-inline-start: 12px;
+    padding-inline-end: 4px;
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-align: start;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.scroll-rail-btn::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1px;
+    top: 4px;
+    bottom: 4px;
+    width: 2px;
+    background-color: transparent;
+    transition: background-color 0.2s ease;
+}
+
+.scroll-rail-btn:hover {
+    color: var(--foreground);
+}
+
+.scroll-rail-btn[data-active="true"] {
+    color: var(--accent);
+    font-weight: 600;
+}
+
+.scroll-rail-btn[data-active="true"]::before {
+    background-color: var(--accent);
+}
+
+.scroll-rail-num {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.75;
+    flex-shrink: 0;
+}
+
+.scroll-rail-btn[data-active="true"] .scroll-rail-num {
+    opacity: 1;
+}
+
+html[lang="ar"] .scroll-rail-btn {
+    font-family: var(--font-arabic), var(--font-geist-sans), system-ui, sans-serif;
+    font-size: 11px;
+}
+
+html[lang="ar"] .scroll-rail-num {
+    font-family: var(--font-geist-mono), monospace !important;
+    font-size: 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-rail-btn,
+    .scroll-rail-btn::before {
+        transition: none !important;
+    }
+}

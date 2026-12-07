@@ -28,6 +28,16 @@ export interface ProjectStrings {
 
 export interface Dictionary {
     nav: { work: string; about: string; start: string };
+    scrollRail: {
+        ariaLabel: string;
+        sections: {
+            hero: string;
+            work: string;
+            capabilities: string;
+            about: string;
+            contact: string;
+        };
+    };
     hero: {
         eyebrow: string;
         line1: string;
@@ -120,6 +130,16 @@ export interface Dictionary {
 export const dictionaries: Record<Locale, Dictionary> = {
     en: {
         nav: { work: "WORK", about: "ABOUT", start: "START A PROJECT" },
+        scrollRail: {
+            ariaLabel: "Page sections",
+            sections: {
+                hero: "Intro",
+                work: "Work",
+                capabilities: "Capabilities",
+                about: "About",
+                contact: "Contact",
+            },
+        },
         hero: {
             eyebrow: "YOUSSEF EHAB — FRONT-END · VISUAL DESIGN · RUSSIA",
             line1: "I DESIGN.",
@@ -308,6 +328,16 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
     ar: {
         nav: { work: "أعمالي", about: "عنّي", start: "ابدأ مشروعًا" },
+        scrollRail: {
+            ariaLabel: "أقسام الصفحة",
+            sections: {
+                hero: "البداية",
+                work: "الأعمال",
+                capabilities: "القدرات",
+                about: "عنّي",
+                contact: "تواصل",
+            },
+        },
         hero: {
             eyebrow: "يوسف إيهاب — تطوير واجهات · تصميم بصري · روسيا",
             line1: "أصمّم.",
@@ -496,6 +526,16 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
     ru: {
         nav: { work: "Работы", about: "Обо мне", start: "Начать проект" },
+        scrollRail: {
+            ariaLabel: "Разделы страницы",
+            sections: {
+                hero: "Начало",
+                work: "Работы",
+                capabilities: "Возможности",
+                about: "Обо мне",
+                contact: "Контакты",
+            },
+        },
         hero: {
             eyebrow: "Юсеф Эхаб — Фронтенд · Визуальный дизайн · Россия",
             line1: "Проектирую.",
@@ -684,6 +724,16 @@ export const dictionaries: Record<Locale, Dictionary> = {
 
     es: {
         nav: { work: "Trabajos", about: "Sobre mí", start: "Empezar un proyecto" },
+        scrollRail: {
+            ariaLabel: "Secciones de la página",
+            sections: {
+                hero: "Inicio",
+                work: "Trabajos",
+                capabilities: "Capacidades",
+                about: "Sobre mí",
+                contact: "Contacto",
+            },
+        },
         hero: {
             eyebrow: "Youssef Ehab — Frontend · Diseño visual · Rusia",
             line1: "Diseño.",
