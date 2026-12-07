@@ -10,6 +10,7 @@ export type WorkItem = {
     visualAlt: string;
     tools?: string[];
     github?: string;
+    featured?: boolean;
 };
 
 export const projects: WorkItem[] = [
@@ -69,5 +70,6 @@ export const projects: WorkItem[] = [
             "Terminal output of the Cyber Tools: password checker scoring 7 out of 7 Strong with 170.4 bits of entropy, and port scanner reporting 12 ports scanned with none open.",
         tools: ["Python", "Entropy Analysis", "Socket Scanning"],
         github: "https://github.com/ye4017644-hash/cyber-tools",
+        featured: true,
     },
 ];

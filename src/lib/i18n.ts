@@ -49,7 +49,17 @@ export interface Dictionary {
         meta2: string;
         meta3: string;
     };
-    work: { title: string; list: string; viewGithub: string; viewCaseStudy: string; hideCaseStudy: string; caseLabels: { challenge: string; solution: string; result: string } };
+    work: {
+        title: string;
+        list: string;
+        all: string;
+        filterAria: string;
+        featured: string;
+        viewGithub: string;
+        viewCaseStudy: string;
+        hideCaseStudy: string;
+        caseLabels: { challenge: string; solution: string; result: string };
+    };
     categories: Record<"WEB" | "VISUAL" | "WILDCARD" | "TOOLS", string>;
     labels: Record<"CONCEPT" | "STUDY" | "CLIENT" | "TOOL", string>;
     projects: Record<string, ProjectStrings>;
@@ -154,6 +164,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
         work: {
             title: "SELECTED WORK",
             list: "MONOLITH · KINETIX · TOKEN MATRIX · CYBER TOOLS",
+            all: "ALL",
+            filterAria: "Filter projects by category",
+            featured: "★ FEATURED",
             viewGithub: "VIEW ON GITHUB →",
             viewCaseStudy: "VIEW CASE STUDY ↓",
             hideCaseStudy: "HIDE CASE STUDY ↑",
@@ -352,6 +365,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
         work: {
             title: "أعمال مختارة",
             list: "MONOLITH · KINETIX · TOKEN MATRIX · CYBER TOOLS",
+            all: "الكل",
+            filterAria: "تصفية المشاريع حسب التصنيف",
+            featured: "★ مميّز",
             viewGithub: "عرض على GitHub ←",
             viewCaseStudy: "عرض دراسة الحالة ↓",
             hideCaseStudy: "إخفاء دراسة الحالة ↑",
@@ -550,6 +566,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
         work: {
             title: "Избранные работы",
             list: "MONOLITH · KINETIX · TOKEN MATRIX · CYBER TOOLS",
+            all: "Все",
+            filterAria: "Фильтр проектов по категориям",
+            featured: "★ Избранный",
             viewGithub: "Смотреть на GitHub →",
             viewCaseStudy: "Смотреть кейс ↓",
             hideCaseStudy: "Скрыть кейс ↑",
@@ -748,6 +767,9 @@ export const dictionaries: Record<Locale, Dictionary> = {
         work: {
             title: "Trabajos seleccionados",
             list: "MONOLITH · KINETIX · TOKEN MATRIX · CYBER TOOLS",
+            all: "Todos",
+            filterAria: "Filtrar proyectos por categoría",
+            featured: "★ Destacado",
             viewGithub: "Ver en GitHub →",
             viewCaseStudy: "Ver caso de estudio ↓",
             hideCaseStudy: "Ocultar caso de estudio ↑",

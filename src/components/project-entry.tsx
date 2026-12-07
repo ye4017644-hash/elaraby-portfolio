@@ -149,7 +149,7 @@ export function ProjectEntry({ item }: { item: WorkItem }) {
             <div className="editorial-grid">
                 {/* Header Rail */}
                 <div
-                    className="col-2-to-12"
+                    className={item.featured ? "col-2-to-12 project-entry-featured" : "col-2-to-12"}
                     style={{
                         display: "flex",
                         flexWrap: "wrap",
@@ -165,10 +165,15 @@ export function ProjectEntry({ item }: { item: WorkItem }) {
                         letterSpacing: "0.14em",
                     }}
                 >
-                    <div>
-                        <span style={{ color: "#C6A15B", fontWeight: 600 }}>{item.number}</span>
-                        <span style={{ color: "var(--muted)", margin: "0 8px" }}>/</span>
-                        <span style={{ color: "#C6A15B" }}>{t.categories[item.category]}</span>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px" }}>
+                        <div>
+                            <span style={{ color: "#C6A15B", fontWeight: 600 }}>{item.number}</span>
+                            <span style={{ color: "var(--muted)", margin: "0 8px" }}>/</span>
+                            <span style={{ color: "#C6A15B" }}>{t.categories[item.category]}</span>
+                        </div>
+                        {item.featured && (
+                            <span className="project-featured-badge">{t.work.featured}</span>
+                        )}
                     </div>
                     <div style={{ color: "var(--muted)" }}>
                         <span>{item.year}</span>

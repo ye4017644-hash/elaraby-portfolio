@@ -1,7 +1,9 @@
 "use client";
 
+import React, { useState } from "react";
 import { HomeShell, StartProjectButton } from "@/components/home-shell";
 import { ProjectEntry } from "@/components/project-entry";
+import { ProjectFilters, type ProjectFilterValue } from "@/components/project-filters";
 import { ScrollRail } from "@/components/scroll-rail";
 import { SiteFooter } from "@/components/site-footer";
 import { StudioPass } from "@/components/studio-pass";
@@ -10,8 +12,45 @@ import { useLanguage } from "@/components/language-provider";
 import { projects } from "@/data/projects";
 import { siteConfig } from "@/lib/site";
 
+const CATEGORY_COUNTS: Record<ProjectFilterValue, number> = {
+    ALL: projects.length,
+    WEB: projects.filter((p) => p.category === "WEB").length,
+    VISUAL: projects.filter((p) => p.category === "VISUAL").length,
+    WILDCARD: projects.filter((p) => p.category === "WILDCARD").length,
+    TOOLS: projects.filter((p) => p.category === "TOOLS").length,
+};
+
 export default function HomePage() {
     const { t, locale } = useLanguage();
+
+    const [activeCategory, setActiveCategory] = useState<ProjectFilterValue>("ALL");
+
+    const visibleProjects =
+        activeCategory === "ALL"
+            ? projects
+            : projects.filter((project) => project.category === activeCategory);
+
+    const handleProofClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+        if (activeCategory === "ALL" || !href.startsWith("#")) return;
+
+        e.preventDefault();
+        const targetId = href.slice(1);
+        setActiveCategory("ALL");
+
+        const prefersReducedMotion =
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const behavior: ScrollBehavior = prefersReducedMotion ? "auto" : "smooth";
+
+        window.requestAnimationFrame(() => {
+            window.requestAnimationFrame(() => {
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.scrollIntoView({ behavior, block: "start" });
+                }
+            });
+        });
+    };
 
     const aboutMeta = [
         { label: t.about.metaLabels.name, value: "Youssef Ehab" },
@@ -125,41 +164,48 @@ export default function HomePage() {
                 <section id="work" className="section">
                     <div className="editorial-container">
                         <div className="editorial-grid">
-                            <div
-                                className="col-2-to-12"
-                                style={{
-                                    display: "flex",
-                                    flexWrap: "wrap",
-                                    justifyContent: "space-between",
-                                    alignItems: "baseline",
-                                    gap: "12px",
-                                }}
-                            >
-                                <h2
+                            <div className="col-2-to-12">
+                                <div
                                     style={{
-                                        margin: 0,
-                                        fontSize: "clamp(1.75rem, 3.5vw, 3rem)",
-                                        fontWeight: 620,
-                                        letterSpacing: "-0.03em",
-                                        textTransform: "uppercase",
+                                        display: "flex",
+                                        flexWrap: "wrap",
+                                        justifyContent: "space-between",
+                                        alignItems: "baseline",
+                                        gap: "12px",
                                     }}
                                 >
-                                    {t.work.title}
-                                </h2>
-                                <span
-                                    style={{
-                                        fontFamily: "var(--font-geist-mono), monospace",
-                                        fontSize: "12px",
-                                        color: "var(--muted)",
-                                        letterSpacing: "0.14em",
-                                    }}
-                                >
-                                    {t.work.list}
-                                </span>
+                                    <h2
+                                        style={{
+                                            margin: 0,
+                                            fontSize: "clamp(1.75rem, 3.5vw, 3rem)",
+                                            fontWeight: 620,
+                                            letterSpacing: "-0.03em",
+                                            textTransform: "uppercase",
+                                        }}
+                                    >
+                                        {t.work.title}
+                                    </h2>
+                                    <span
+                                        style={{
+                                            fontFamily: "var(--font-geist-mono), monospace",
+                                            fontSize: "12px",
+                                            color: "var(--muted)",
+                                            letterSpacing: "0.14em",
+                                        }}
+                                    >
+                                        {t.work.list}
+                                    </span>
+                                </div>
+
+                                <ProjectFilters
+                                    active={activeCategory}
+                                    counts={CATEGORY_COUNTS}
+                                    onChange={setActiveCategory}
+                                />
                             </div>
                         </div>
 
-                        {projects.map((project) => (
+                        {visibleProjects.map((project) => (
                             <ProjectEntry key={project.id} item={project} />
                         ))}
                     </div>
@@ -224,6 +270,7 @@ export default function HomePage() {
                                             <div>
                                                 <a
                                                     href={cap.href}
+                                                    onClick={(e) => handleProofClick(e, cap.href)}
                                                     className="capability-proof"
                                                     style={{
                                                         fontFamily: "var(--font-geist-mono), monospace",
