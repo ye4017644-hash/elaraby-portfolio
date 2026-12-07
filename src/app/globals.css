@@ -1,0 +1,381 @@
+@import "tailwindcss";
+
+:root {
+    --background: #F5F3EE;
+    --foreground: #171715;
+    --accent: #C6A15B;
+    --border: rgba(23, 23, 21, 0.14);
+    --muted: rgba(23, 23, 21, 0.62);
+    --card-bg: #EAE6DF;
+}
+
+.dark {
+    --background: #11110F;
+    --foreground: #F0EEE9;
+    --accent: #C6A15B;
+    --border: rgba(240, 238, 233, 0.14);
+    --muted: rgba(240, 238, 233, 0.62);
+    --card-bg: #171715;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: clip;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+    overflow-x: clip;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* Keyboard Focus Accessibility */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+/* Container & 12-Column Editorial Grid — one rhythm everywhere */
+.editorial-container {
+    width: 90%;
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+/* Sections share one vertical rhythm: no more 100–160px surprises */
+.section {
+    padding-top: clamp(72px, 8vw, 104px);
+}
+
+.work-station-spacing {
+    margin-top: clamp(64px, 7vw, 96px);
+}
+
+/* Project body: text 4 + visual 7, tops aligned, one split for all projects */
+.project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+}
+
+@media (min-width: 1024px) {
+    .project-body {
+        grid-template-columns: 4fr 7fr;
+        gap: 48px;
+    }
+}
+
+/* Hero — height comes from content, never forced to 100vh */
+.hero-section {
+    padding-top: clamp(96px, 12vh, 120px);
+    padding-bottom: clamp(28px, 4vh, 40px);
+    border-bottom: 1px solid var(--border);
+}
+
+/* Header Navigation Responsive */
+.header-nav {
+    display: none;
+}
+
+/* Monolith Desktop + Mobile Split */
+.monolith-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+    padding: clamp(16px, 3.5vw, 36px);
+    background-color: #141412;
+    color: #F0EEE9;
+}
+
+/* Kinetix Brand Identity Board */
+.kinetix-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin: 20px 0;
+}
+
+/* Swatches & Interactive Preview Grids on Mobile */
+.swatches-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.density-grid {
+    margin: 24px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    transition: all 0.2s ease;
+}
+
+.density-grid[data-density="COMPACT"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.density-grid[data-density="EDITORIAL"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.density-grid[data-density="EDITORIAL"]> :first-child {
+    grid-column: 1 / -1;
+}
+
+.density-grid[data-density="EXPANDED"] {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+/* Portrait — fixed height so the photo never towers over the text */
+.portrait-img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    object-position: center 30%;
+    display: block;
+    border: 1px solid var(--border);
+}
+
+/* Editorial Capability Row — proof link never wraps to a second line */
+.capability-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: baseline;
+}
+
+.capability-proof {
+    white-space: nowrap;
+}
+
+@media (max-width: 360px) {
+    .editorial-container {
+        width: 92%;
+    }
+}
+
+@media (min-width: 768px) {
+    .header-nav {
+        display: flex;
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .portrait-img {
+        height: 520px;
+    }
+
+    .monolith-showcase {
+        grid-template-columns: minmax(0, 1fr) 210px;
+        align-items: stretch;
+    }
+
+    .kinetix-board {
+        grid-template-columns: 1.1fr 1fr;
+    }
+
+    .swatches-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .density-grid[data-density="COMPACT"] {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .density-grid[data-density="EDITORIAL"] {
+        grid-template-columns: 2fr 1fr 1fr;
+        gap: 16px;
+    }
+
+    .density-grid[data-density="EDITORIAL"]> :first-child {
+        grid-column: auto;
+    }
+
+    .density-grid[data-density="EXPANDED"] {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+    }
+
+    .capability-row {
+        grid-template-columns: 260px 1fr 240px;
+        gap: 24px;
+    }
+}
+
+@media (min-width: 1024px) {
+    .editorial-grid {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .col-2-to-10 {
+        grid-column: 2 / 11;
+    }
+
+    .col-2-to-7 {
+        grid-column: 2 / 8;
+    }
+
+    .col-10-to-12 {
+        grid-column: 10 / 13;
+    }
+
+    .col-2-to-12 {
+        grid-column: 2 / 13;
+    }
+
+    .col-2-to-9 {
+        grid-column: 2 / 10;
+    }
+
+    .col-6-to-12 {
+        grid-column: 6 / 13;
+    }
+
+    .col-2-to-5 {
+        grid-column: 2 / 6;
+    }
+
+    .col-2-to-6 {
+        grid-column: 2 / 7;
+    }
+
+    .col-7-to-12 {
+        grid-column: 7 / 13;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    ::before,
+    ::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Arabic: proper Arabic font, wider line-height, and never letter-spaced —
+   letter-spacing breaks the joined letters of the Arabic script. */
+html[lang="ar"] body {
+    font-family: var(--font-arabic), var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+html[lang="ar"] * {
+    letter-spacing: 0 !important;
+}
+
+html[lang="ar"] p {
+    line-height: 1.9;
+}
+
+/* Arabic RTL — real right-to-left.
+   The provider sets dir="rtl" on <html>; this block makes the page follow it:
+   text aligns to the right and form fields align right.
+   UI text in Arabic uses the Arabic face: the monospace face has no Arabic
+   glyphs, and letter-spacing breaks joined letters. The English mockups
+   (.monolith-showcase, .kinetix-board, .density-grid, .terminal-card)
+   depict real artifacts and keep their monospace look. */
+html[lang="ar"] {
+    direction: rtl;
+}
+
+html[dir="rtl"] body {
+    text-align: right;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea {
+    text-align: right;
+}
+
+html[lang="ar"] [style*="--font-geist-mono"] {
+    font-family: var(--font-arabic), var(--font-geist-sans), system-ui, -apple-system, sans-serif !important;
+}
+
+/* The English mockups depict real artifacts, so they keep their monospace
+   look even in Arabic. These rules win back the font because they are
+   more specific than the rule above. */
+html[lang="ar"] .monolith-showcase [style*="--font-geist-mono"],
+html[lang="ar"] .kinetix-board [style*="--font-geist-mono"],
+html[lang="ar"] .density-grid [style*="--font-geist-mono"],
+html[lang="ar"] .terminal-card [style*="--font-geist-mono"] {
+    font-family: var(--font-geist-mono), monospace !important;
+}
+
+/* Hero instant reveal — CSS-only, zero preloader */
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-reveal {
+    animation: heroReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-reveal-delay-1 {
+    animation-delay: 60ms;
+}
+
+.hero-reveal-delay-2 {
+    animation-delay: 120ms;
+}
+
+.hero-reveal-delay-3 {
+    animation-delay: 180ms;
+}
+
+.hero-reveal-delay-4 {
+    animation-delay: 240ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-reveal {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* Prevent header crowding on narrow mobile screens (especially AR / RU / ES) */
+@media (max-width: 520px) {
+    header .editorial-container {
+        flex-wrap: wrap;
+        height: auto !important;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        row-gap: 10px;
+    }
+}

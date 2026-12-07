@@ -1,0 +1,160 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\page.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\globals.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\globals.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\site-header.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\site-header.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\app\\layout.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\language-provider.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\language-provider.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\lib\\i18n.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\lib\\i18n.ts||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\density-demo.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\density-demo.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\project-entry.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:src\\components\\project-entry.tsx||{0F2454B1-A556-402D-A7D0-1FDE7F99DEE0}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 7,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:1:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "site-header.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\site-header.tsx",
+              "RelativeDocumentMoniker": "src\\components\\site-header.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\site-header.tsx",
+              "RelativeToolTip": "src\\components\\site-header.tsx",
+              "ViewState": "AgIAAJMAAAAAAAAAAAAAwJ4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:49:26.215Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "layout.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\layout.tsx",
+              "RelativeDocumentMoniker": "src\\app\\layout.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\layout.tsx",
+              "RelativeToolTip": "src\\app\\layout.tsx",
+              "ViewState": "AgIAADkAAAAAAAAAAAAiwEYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:48:57.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "language-provider.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\language-provider.tsx",
+              "RelativeDocumentMoniker": "src\\components\\language-provider.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\language-provider.tsx",
+              "RelativeToolTip": "src\\components\\language-provider.tsx",
+              "ViewState": "AgIAACkAAAAAAAAAAAAqwC4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:48:32.921Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "i18n.ts",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\lib\\i18n.ts",
+              "RelativeDocumentMoniker": "src\\lib\\i18n.ts",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\lib\\i18n.ts",
+              "RelativeToolTip": "src\\lib\\i18n.ts",
+              "ViewState": "AgIAAKECAAAAAAAAAAAiwK4CAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:47:08.541Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "density-demo.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\density-demo.tsx",
+              "RelativeDocumentMoniker": "src\\components\\density-demo.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\density-demo.tsx",
+              "RelativeToolTip": "src\\components\\density-demo.tsx",
+              "ViewState": "AgIAALYAAAAAAAAAAAAiwMMAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:28:20.201Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "project-entry.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\project-entry.tsx",
+              "RelativeDocumentMoniker": "src\\components\\project-entry.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\components\\project-entry.tsx",
+              "RelativeToolTip": "src\\components\\project-entry.tsx",
+              "ViewState": "AgIAAG8CAAAAAAAAAAAiwHwCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:27:38.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "page.tsx",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\page.tsx",
+              "RelativeDocumentMoniker": "src\\app\\page.tsx",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\page.tsx",
+              "RelativeToolTip": "src\\app\\page.tsx",
+              "ViewState": "AgIAALcBAAAAAAAAAAAIwMIBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003213|",
+              "WhenOpened": "2026-11-29T10:16:48.008Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "globals.css",
+              "DocumentMoniker": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\globals.css",
+              "RelativeDocumentMoniker": "src\\app\\globals.css",
+              "ToolTip": "C:\\Users\\admin\\Downloads\\elaraby-portfolio\\elaraby-portfolio\\src\\app\\globals.css",
+              "RelativeToolTip": "src\\app\\globals.css",
+              "ViewState": "AgIAABkBAAAAAAAAAAAmwCYBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-11-29T10:16:18.66Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
