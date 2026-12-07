@@ -21,8 +21,9 @@ export interface ProjectStrings {
     title: string;
     summary: string;
     role: string;
-    challenge: string;
-    solution: string;
+    problem: string;
+    architecture: string;
+    decisions: string;
     result: string;
 }
 
@@ -58,7 +59,12 @@ export interface Dictionary {
         viewGithub: string;
         viewCaseStudy: string;
         hideCaseStudy: string;
-        caseLabels: { challenge: string; solution: string; result: string };
+        caseLabels: {
+            problem: string;
+            architecture: string;
+            decisions: string;
+            result: string;
+        };
     };
     categories: Record<"WEB" | "VISUAL" | "WILDCARD" | "TOOLS", string>;
     labels: Record<"CONCEPT" | "STUDY" | "CLIENT" | "TOOL", string>;
@@ -170,7 +176,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
             viewGithub: "VIEW ON GITHUB →",
             viewCaseStudy: "VIEW CASE STUDY ↓",
             hideCaseStudy: "HIDE CASE STUDY ↑",
-            caseLabels: { challenge: "CHALLENGE", solution: "SOLUTION", result: "RESULT" },
+            caseLabels: {
+                problem: "PROBLEM",
+                architecture: "ARCHITECTURE",
+                decisions: "TECHNICAL DECISIONS",
+                result: "VERIFIED RESULT",
+            },
         },
         categories: { WEB: "WEB", VISUAL: "VISUAL", WILDCARD: "WILDCARD", TOOLS: "TOOLS" },
         labels: { CONCEPT: "CONCEPT", STUDY: "STUDY", CLIENT: "CLIENT", TOOL: "TOOL" },
@@ -180,48 +191,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 summary:
                     "Concept website for an architectural studio showcasing a structured top navigation bar, 12-column desktop editorial layout, and an adapted mobile viewport side-by-side.",
                 role: "Web Design & Front-end Structure",
-                challenge:
-                    "An architectural studio needs a website that feels structured and editorial on a desktop screen, yet still works on a phone — without becoming a different site.",
-                solution:
-                    "A 12-column editorial grid with a structured top navigation, shown side by side in desktop and mobile viewports so both layouts stay consistent.",
+                problem:
+                    "An architectural studio needs a website that feels structured and editorial on desktop, yet still works cleanly on a phone — without turning into a separate site.",
+                architecture:
+                    "A 12-column desktop editorial grid with a structured top navigation bar, paired side by side with an adapted 375px single-column mobile viewport and drawer navigation.",
+                decisions:
+                    "Kept both viewports visible side by side inside one concept study so layout hierarchy, spacing, and navigation behavior can be compared directly rather than designed in isolation.",
                 result:
-                    "One concept that presents the same studio identity on both screens, with navigation, hierarchy, and spacing intact.",
+                    "One unified concept presenting the same studio identity across desktop and mobile, with navigation, hierarchy, and spacing intact.",
             },
             "brand-direction-study": {
                 title: "Kinetix — Brand Identity & Visual Direction Study",
                 summary:
                     "Independent visual identity study featuring a geometric logo mark, typographic hierarchy, dedicated industrial color palette, and social/application card assets.",
                 role: "Visual Identity & Typography",
-                challenge:
-                    "A brand needs one visual system that works everywhere — from the logo to a social post — instead of disconnected pieces.",
-                solution:
-                    "A geometric logo mark, a dedicated industrial palette, a typographic hierarchy, and social/application card templates built as one system.",
+                problem:
+                    "A brand needs one cohesive visual system that works everywhere — from the logo to a social post — instead of disconnected pieces.",
+                architecture:
+                    "A four-part identity board combining a geometric KX logo mark and wordmark, a dedicated industrial palette (Signal #E85D04, Carbon #0F1115, Stone #D8D6D0), a typography hierarchy, and 1080×1350 social card templates.",
+                decisions:
+                    "Paired Geist Sans Display 700 with Geist Mono technical labels and a high-contrast industrial palette on a 2x module clearspace grid so every asset follows the same visual rules.",
                 result:
-                    "A complete identity board: logo, palette, type, and social assets that all speak the same visual language.",
+                    "A complete visual identity board where logo, palette, typography, and social templates speak one consistent visual language.",
             },
             "interactive-interface-study": {
                 title: "Token Matrix — Interactive Layout & Spacing Explorer",
                 summary:
                     "Live front-end utility built with React state. Visitors can switch layout structures and spacing tokens directly inside the canvas to inspect real-time CSS Grid changes across desktop and mobile.",
                 role: "Interactive Front-end Tool",
-                challenge:
+                problem:
                     "Grid columns and spacing tokens are abstract numbers — hard to judge until you see them change a real layout.",
-                solution:
-                    "A live React tool: visitors switch layout structures and spacing tokens directly inside the canvas and watch the CSS Grid update instantly.",
+                architecture:
+                    "A client-side React state utility embedded directly in the page, switching between Editorial, Compact, and Expanded layout modes and updating live CSS Grid tracks and gap tokens.",
+                decisions:
+                    "Built with pure React state and native CSS Grid without external UI libraries so visitors can inspect desktop and mobile grid behavior directly inside the canvas with instant feedback.",
                 result:
-                    "A working utility where desktop and mobile grids can be inspected in real time, instead of imagined from a spec.",
+                    "A working live front-end utility where layout structures and spacing tokens can be inspected in real time instead of imagined from a static spec.",
             },
             "cyber-tools": {
                 title: "Cyber Tools — Python Security Utilities",
                 summary:
                     "Two real command-line security tools in Python, built and tested locally. A password strength checker that measures entropy and flags personal information inside passwords, and a port scanner that probes common ports on a target machine. Both are published open-source on GitHub.",
                 role: "Python Security Tools",
-                challenge:
+                problem:
                     "Weak passwords and unknown open ports are invisible risks — people cannot see them, so they ignore them.",
-                solution:
-                    "Two Python command-line tools: a password checker that measures entropy and flags personal information inside passwords, and a port scanner that probes common ports on a target machine.",
+                architecture:
+                    "Two standalone Python command-line utilities built and tested locally on Ubuntu (WSL): a password strength checker measuring entropy and flagging personal data, and a port scanner probing common ports on localhost (127.0.0.1).",
+                decisions:
+                    "Kept both tools lightweight in Python CLI and restricted port-scanning tests strictly to the local machine (127.0.0.1) so they stay transparent, auditable, and safe as open-source utilities.",
                 result:
-                    "Verified real output — password scored 7/7 STRONG at 170.4 bits of entropy, and 12 ports scanned with 0 open. Published open-source on GitHub.",
+                    "Verified local output — password scored 7/7 STRONG at 170.4 bits of entropy, and 12 ports scanned with 0 open. Both utilities are published open-source on GitHub.",
             },
         },
         capabilities: {
@@ -371,7 +390,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
             viewGithub: "عرض على GitHub ←",
             viewCaseStudy: "عرض دراسة الحالة ↓",
             hideCaseStudy: "إخفاء دراسة الحالة ↑",
-            caseLabels: { challenge: "التحدي", solution: "الحل", result: "النتيجة" },
+            caseLabels: {
+                problem: "المشكلة",
+                architecture: "المعمارية",
+                decisions: "القرارات التقنية",
+                result: "النتيجة الموثّقة",
+            },
         },
         categories: { WEB: "ويب", VISUAL: "بصري", WILDCARD: "تجريبي", TOOLS: "أدوات" },
         labels: { CONCEPT: "مفهوم", STUDY: "دراسة", CLIENT: "عميل", TOOL: "أداة" },
@@ -381,48 +405,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 summary:
                     "مفهوم موقع ويب لاستوديو معماري يعرض شريط تنقّل علويًا منظمًا، وتخطيطًا تحريريًا من 12 عمودًا على سطح المكتب، وعرضًا متكيفًا للهاتف جنبًا إلى جنب.",
                 role: "تصميم ويب وبنية الواجهة الأمامية",
-                challenge:
-                    "استوديو معماري يحتاج موقعًا يبدو منظمًا وتحريريًا على شاشة سطح المكتب، ويعمل أيضًا على الهاتف — دون أن يتحوّل إلى موقع مختلف.",
-                solution:
-                    "شبكة تحريرية من 12 عمودًا مع شريط تنقّل علوي منظم، معروضة جنبًا إلى جنب في عرضَي سطح المكتب والهاتف ليبقى التخطيطان متسقين.",
+                problem:
+                    "استوديو معماري يحتاج موقعًا يبدو منظمًا وتحريريًا على شاشة سطح المكتب، ويعمل بسلاسة على الهاتف أيضًا — دون أن يتحوّل إلى موقع مختلف.",
+                architecture:
+                    "شبكة تحريرية من 12 عمودًا لسطح المكتب مع شريط تنقّل علوي منظم، معروضة جنبًا إلى جنب مع عرض هاتف متكيف بعمود واحد (375px) وقائمة تنقّل جانبية.",
+                decisions:
+                    "عُرض التخطيطان جنبًا إلى جنب داخل دراسة واحدة لمقارنة التسلسل الهرمي والمسافات وسلوك التنقّل مباشرة بدل تصميم كل شاشة بمعزل عن الأخرى.",
                 result:
-                    "مفهوم واحد يقدّم هوية الاستوديو نفسها على الشاشتين، مع بقاء التنقّل والتسلسل الهرمي والمسافات سليمة.",
+                    "مفهوم واحد متماسك يقدّم هوية الاستوديو نفسها على الشاشتين، مع بقاء التنقّل والتسلسل الهرمي والمسافات سليمة.",
             },
             "brand-direction-study": {
                 title: "Kinetix — دراسة هوية بصرية واتجاه بصري",
                 summary:
                     "دراسة هوية بصرية مستقلة تتضمن علامة شعار هندسية، وتسلسلًا هرميًا للخطوط، ولوحة ألوان صناعية مخصصة، وأصولًا لبطاقات التواصل الاجتماعي والتطبيقات.",
                 role: "هوية بصرية وخطوط",
-                challenge:
-                    "علامة تجارية تحتاج نظامًا بصريًا واحدًا يعمل في كل مكان — من الشعار إلى منشور التواصل الاجتماعي — بدلًا من قطع منفصلة.",
-                solution:
-                    "علامة شعار هندسية، ولوحة ألوان صناعية مخصصة، وتسلسل هرمي للخطوط، وقوالب لبطاقات التواصل الاجتماعي والتطبيقات، مبنية كنظام واحد.",
+                problem:
+                    "علامة تجارية تحتاج نظامًا بصريًا واحدًا متماسكًا يعمل في كل مكان — من الشعار إلى منشور التواصل الاجتماعي — بدلًا من قطع منفصلة.",
+                architecture:
+                    "لوحة هوية من أربعة أجزاء تجمع علامة شعار KX الهندسية، ولوحة ألوان صناعية مخصصة (Signal #E85D04 و Carbon #0F1115 و Stone #D8D6D0)، وتسلسلًا هرميًا للخطوط، وقوالب بطاقات اجتماعية بمقاس 1080×1350.",
+                decisions:
+                    "تم الجمع بين خط Geist Sans Display 700 وتسميات Geist Mono التقنية مع لوحة ألوان عالية التباين وشبكة فراغ أمان بمقدار 2x لتتبع جميع الأصول القواعد البصرية نفسها.",
                 result:
-                    "لوحة هوية كاملة: شعار ولوحة ألوان وخطوط وأصول اجتماعية، كلها تتحدث اللغة البصرية نفسها.",
+                    "لوحة هوية بصرية كاملة يتحدث فيها الشعار ولوحة الألوان والخطوط وقوالب التواصل الاجتماعي لغة بصرية واحدة.",
             },
             "interactive-interface-study": {
                 title: "Token Matrix — مستكشف تفاعلي للتخطيط والمسافات",
                 summary:
                     "أداة واجهة أمامية حيّة مبنية بحالة React. يستطيع الزائر تبديل بنى التخطيط ورموز المسافات مباشرة داخل اللوحة لمعاينة تغيّرات CSS Grid في الوقت الفعلي على سطح المكتب والهاتف.",
                 role: "أداة واجهة أمامية تفاعلية",
-                challenge:
+                problem:
                     "أعمدة الشبكة ورموز المسافات أرقام مجردة — يصعب الحكم عليها حتى تراها تغيّر تخطيطًا حقيقيًا.",
-                solution:
-                    "أداة حيّة مبنية بـ React: يبدّل الزائر بنى التخطيط ورموز المسافات مباشرة داخل اللوحة ويشاهد تحديث CSS Grid فورًا.",
+                architecture:
+                    "أداة React تعمل على جانب العميل مدمجة مباشرة داخل الصفحة، تبدّل بين أوضاع التخطيط التحريري والمضغوط والموسّع وتحدّث مسارات CSS Grid وقيم الفراغات لحظيًا.",
+                decisions:
+                    "بُنيت بحالة React الخالصة و CSS Grid الأصلي دون مكتبات واجهات خارجية ليعاين الزائر سلوك شبكتَي سطح المكتب والهاتف مباشرة داخل اللوحة باستجابة فورية.",
                 result:
-                    "أداة عاملة يمكن فيها معاينة شبكتَي سطح المكتب والهاتف في الوقت الفعلي، بدلًا من تخيّلها من مواصفة.",
+                    "أداة واجهة أمامية حيّة وعاملة تتيح معاينة بنى التخطيط ورموز المسافات في الوقت الفعلي بدلًا من تخيّلها من مواصفة ثابتة.",
             },
             "cyber-tools": {
                 title: "Cyber Tools — أدوات أمن سيبراني بلغة بايثون",
                 summary:
                     "أداتان حقيقيتان لسطر الأوامر في الأمن السيبراني بلغة بايثون، مبنيتان ومختبَرتان محليًا. فاحص قوّة كلمات المرور يقيس الإنتروبيا ويرصد المعلومات الشخصية داخل كلمات المرور، وماسح المنافذ يفحص المنافذ الشائعة على الجهاز المستهدف. كلاهما منشور مفتوح المصدر على GitHub.",
                 role: "أدوات أمن سيبراني بلغة بايثون",
-                challenge:
+                problem:
                     "كلمات المرور الضعيفة والمنافذ المفتوحة غير المعروفة مخاطر غير مرئية — الناس لا تراها فتتجاهلها.",
-                solution:
-                    "أداتان لسطر الأوامر بلغة بايثون: فاحص كلمات مرور يقيس الإنتروبيا ويرصد المعلومات الشخصية داخل كلمات المرور، وماسح منافذ يفحص المنافذ الشائعة على الجهاز المستهدف.",
+                architecture:
+                    "أداتان مستقلتان لسطر الأوامر بلغة بايثون مبنيتان ومختبَرتان محليًا على Ubuntu (WSL): فاحص قوّة كلمات المرور لقياس الإنتروبيا ورصد البيانات الشخصية، وماسح منافذ يفحص المنافذ الشائعة على الجهاز المحلي (127.0.0.1).",
+                decisions:
+                    "بُنيت الأداتان كأدوات سطر أوامر خفيفة بلغة بايثون مع قصر اختبارات فحص المنافذ على الجهاز المحلي فقط (127.0.0.1) لضمان الشفافية وسهولة المراجعة والأمان كمشاريع مفتوحة المصدر.",
                 result:
-                    "مخرجات حقيقية موثّقة — كلمة المرور سجّلت 7/7 قوية بإنتروبيا 170.4 بت، و12 منفذًا تم فحصها ولا منفذ مفتوح. منشورة مفتوحة المصدر على GitHub.",
+                    "مخرجات محلية موثّقة — كلمة المرور سجّلت 7/7 STRONG بإنتروبيا 170.4 بت، وتم فحص 12 منفذًا منها 0 مفتوح. كلتا الأداتين منشورتان مفتوحتا المصدر على GitHub.",
             },
         },
         capabilities: {
@@ -572,7 +604,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
             viewGithub: "Смотреть на GitHub →",
             viewCaseStudy: "Смотреть кейс ↓",
             hideCaseStudy: "Скрыть кейс ↑",
-            caseLabels: { challenge: "Задача", solution: "Решение", result: "Результат" },
+            caseLabels: {
+                problem: "Проблема",
+                architecture: "Архитектура",
+                decisions: "Технические решения",
+                result: "Проверенный результат",
+            },
         },
         categories: { WEB: "Веб", VISUAL: "Визуал", WILDCARD: "Эксперимент", TOOLS: "Инструменты" },
         labels: { CONCEPT: "Концепт", STUDY: "Исследование", CLIENT: "Клиент", TOOL: "Инструмент" },
@@ -582,48 +619,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 summary:
                     "Концепт сайта архитектурной студии: структурированная верхняя навигация, 12-колоночная редакционная раскладка для десктопа и адаптированный мобильный вид рядом.",
                 role: "Веб-дизайн и фронтенд-структура",
-                challenge:
-                    "Архитектурной студии нужен сайт, который выглядит структурированно и редакционно на десктопе, но при этом работает на телефоне — не превращаясь в другой сайт.",
-                solution:
-                    "12-колоночная редакционная сетка со структурированной верхней навигацией, показанная рядом в десктопном и мобильном вьюпортах, чтобы обе раскладки оставались согласованными.",
+                problem:
+                    "Архитектурной студии нужен сайт, который выглядит структурированно и редакционно на десктопе и при этом удобно работает на телефоне — не превращаясь в другой сайт.",
+                architecture:
+                    "12-колоночная редакционная сетка для десктопа со структурированной верхней навигацией, показанная рядом с адаптированным одноколоночным мобильным видом (375px) и выдвижным меню.",
+                decisions:
+                    "Оба вьюпорта объединены в одной демонстрации, чтобы иерархию, отступы и поведение навигации можно было сравнивать напрямую, а не проектировать по отдельности.",
                 result:
-                    "Один концепт, представляющий ту же идентичность студии на обоих экранах, с сохранённой навигацией, иерархией и отступами.",
+                    "Единый концепт, сохраняющий идентичность студии на обоих экранах с согласованной навигацией, иерархией и отступами.",
             },
             "brand-direction-study": {
                 title: "Kinetix — исследование фирменного стиля и визуального направления",
                 summary:
                     "Самостоятельное исследование фирменного стиля: геометрический логотип, типографическая иерархия, фирменная индустриальная палитра и карточки для соцсетей и приложений.",
                 role: "Фирменный стиль и типографика",
-                challenge:
-                    "Бренду нужна единая визуальная система, работающая везде — от логотипа до поста в соцсетях — вместо разрозненных частей.",
-                solution:
-                    "Геометрический логотип, фирменная индустриальная палитра, типографическая иерархия и шаблоны карточек для соцсетей и приложений, собранные в единую систему.",
+                problem:
+                    "Бренду нужна единая визуальная система, которая работает везде — от логотипа до поста в соцсетях — вместо разрозненных элементов.",
+                architecture:
+                    "Доска айдентики из четырёх частей: геометрический знак KX и текстовый логотип, индустриальная палитра (Signal #E85D04, Carbon #0F1115, Stone #D8D6D0), типографическая иерархия и шаблоны карточек 1080×1350.",
+                decisions:
+                    "Сочетание Geist Sans Display 700 с техническими подписями Geist Mono, контрастная индустриальная палитра и охранное поле 2x задают единые правила для всех носителей.",
                 result:
-                    "Полная доска айдентики: логотип, палитра, типографика и социальные активы, говорящие на одном визуальном языке.",
+                    "Цельная доска визуальной айдентики, где логотип, палитра, типографика и шаблоны для соцсетей говорят на одном визуальном языке.",
             },
             "interactive-interface-study": {
                 title: "Token Matrix — интерактивный исследователь раскладки и отступов",
                 summary:
                     "Живой фронтенд-инструмент на React state. Посетитель может переключать структуры раскладки и токены отступов прямо на холсте и видеть изменения CSS Grid в реальном времени на десктопе и мобильном.",
                 role: "Интерактивный фронтенд-инструмент",
-                challenge:
-                    "Колонки сетки и токены отступов — абстрактные числа, их трудно оценить, пока не увидишь, как они меняют реальную раскладку.",
-                solution:
-                    "Живой инструмент на React: посетитель переключает структуры раскладки и токены отступов прямо на холсте и видит, как CSS Grid обновляется мгновенно.",
+                problem:
+                    "Колонки сетки и токены отступов — абстрактные числа, которые трудно оценить, пока не увидишь их влияние на реальную раскладку.",
+                architecture:
+                    "Клиентский инструмент на React state, встроенный прямо в страницу: переключает режимы «Редакционный», «Компактный» и «Расширенный» и обновляет параметры CSS Grid и отступов в реальном времени.",
+                decisions:
+                    "Реализовано на чистом React state и нативном CSS Grid без сторонних UI-библиотек, чтобы сетки десктопа и мобильного можно было мгновенно проверять прямо на холсте.",
                 result:
-                    "Рабочая утилита, где сетки десктопа и мобильного можно проверять в реальном времени, а не представлять по спецификации.",
+                    "Работающая живая фронтенд-утилита, в которой структуры раскладки и токены отступов проверяются в реальном времени, а не по статической спецификации.",
             },
             "cyber-tools": {
                 title: "Cyber Tools — утилиты кибербезопасности на Python",
                 summary:
                     "Две настоящие консольные утилиты кибербезопасности на Python, собранные и протестированные локально. Проверка надёжности паролей измеряет энтропию и находит личную информацию в паролях, а сканер портов проверяет распространённые порты на целевом компьютере. Обе опубликованы с открытым кодом на GitHub.",
                 role: "Утилиты безопасности на Python",
-                challenge:
+                problem:
                     "Слабые пароли и неизвестные открытые порты — невидимые риски: люди их не видят, поэтому игнорируют.",
-                solution:
-                    "Две консольные утилиты на Python: проверка паролей, измеряющая энтропию и находящая личную информацию в паролях, и сканер портов, проверяющий распространённые порты на целевом компьютере.",
+                architecture:
+                    "Две самостоятельные консольные утилиты на Python, собранные и протестированные локально в Ubuntu (WSL): проверка надёжности паролей с расчётом энтропии и поиском личных данных, и сканер распространённых портов на локальной машине (127.0.0.1).",
+                decisions:
+                    "Обе утилиты сделаны лёгкими в формате CLI на Python, а тестирование сканера строго ограничено локальной машиной (127.0.0.1) ради прозрачности, проверяемости и безопасности открытого кода.",
                 result:
-                    "Проверенный реальный вывод — пароль оценён 7/7 STRONG при энтропии 170.4 бита, 12 портов проверено, 0 открыто. Опубликовано с открытым кодом на GitHub.",
+                    "Проверенный локальный вывод — пароль оценён 7/7 STRONG при энтропии 170.4 бита, проверено 12 портов, открыто 0. Обе утилиты опубликованы с открытым кодом на GitHub.",
             },
         },
         capabilities: {
@@ -773,7 +818,12 @@ export const dictionaries: Record<Locale, Dictionary> = {
             viewGithub: "Ver en GitHub →",
             viewCaseStudy: "Ver caso de estudio ↓",
             hideCaseStudy: "Ocultar caso de estudio ↑",
-            caseLabels: { challenge: "El reto", solution: "La solución", result: "El resultado" },
+            caseLabels: {
+                problem: "El problema",
+                architecture: "Arquitectura",
+                decisions: "Decisiones técnicas",
+                result: "Resultado verificado",
+            },
         },
         categories: { WEB: "Web", VISUAL: "Visual", WILDCARD: "Experimental", TOOLS: "Herramientas" },
         labels: { CONCEPT: "Concepto", STUDY: "Estudio", CLIENT: "Cliente", TOOL: "Herramienta" },
@@ -783,48 +833,56 @@ export const dictionaries: Record<Locale, Dictionary> = {
                 summary:
                     "Concepto de sitio web para un estudio de arquitectura con barra de navegación superior estructurada, diseño editorial de 12 columnas en escritorio y vista móvil adaptada lado a lado.",
                 role: "Diseño web y estructura frontend",
-                challenge:
-                    "Un estudio de arquitectura necesita un sitio web que se sienta estructurado y editorial en escritorio, y que además funcione en el teléfono, sin convertirse en otro sitio.",
-                solution:
-                    "Una rejilla editorial de 12 columnas con navegación superior estructurada, mostrada lado a lado en vistas de escritorio y móvil para que ambos diseños se mantengan coherentes.",
+                problem:
+                    "Un estudio de arquitectura necesita un sitio web estructurado y editorial en escritorio que también funcione con claridad en el teléfono, sin convertirse en otro sitio.",
+                architecture:
+                    "Una rejilla editorial de 12 columnas para escritorio con navegación superior estructurada, presentada lado a lado con una vista móvil adaptada de una columna (375px) y menú desplegable.",
+                decisions:
+                    "Se mostraron ambas vistas juntas en un solo estudio para comparar directamente la jerarquía, el espaciado y la navegación en lugar de diseñarlos por separado.",
                 result:
-                    "Un solo concepto que presenta la misma identidad del estudio en ambas pantallas, con navegación, jerarquía y espaciado intactos.",
+                    "Un único concepto que mantiene la misma identidad del estudio en ambas pantallas, con navegación, jerarquía y espaciado intactos.",
             },
             "brand-direction-study": {
                 title: "Kinetix — estudio de identidad de marca y dirección visual",
                 summary:
                     "Estudio independiente de identidad visual con marca geométrica, jerarquía tipográfica, paleta industrial propia y recursos para tarjetas sociales y de aplicación.",
                 role: "Identidad visual y tipografía",
-                challenge:
-                    "Una marca necesita un solo sistema visual que funcione en todas partes, del logotipo a la publicación social, en lugar de piezas desconectadas.",
-                solution:
-                    "Una marca geométrica, una paleta industrial propia, una jerarquía tipográfica y plantillas para tarjetas sociales y de aplicación, construidas como un solo sistema.",
+                problem:
+                    "Una marca necesita un sistema visual cohesionado que funcione en todas partes, del logotipo a una publicación social, en lugar de piezas desconectadas.",
+                architecture:
+                    "Una tabla de identidad en cuatro partes: marca geométrica KX y logotipo, paleta industrial propia (Signal #E85D04, Carbon #0F1115, Stone #D8D6D0), jerarquía tipográfica y plantillas sociales de 1080×1350.",
+                decisions:
+                    "Se combinó Geist Sans Display 700 con etiquetas técnicas en Geist Mono, una paleta industrial de alto contraste y un margen de seguridad de 2x para que cada recurso siga las mismas reglas.",
                 result:
-                    "Una tabla de identidad completa: logotipo, paleta, tipografía y recursos sociales que hablan el mismo lenguaje visual.",
+                    "Una tabla de identidad visual completa donde logotipo, paleta, tipografía y plantillas sociales hablan el mismo lenguaje visual.",
             },
             "interactive-interface-study": {
                 title: "Token Matrix — explorador interactivo de diseño y espaciado",
                 summary:
                     "Utilidad frontend en vivo construida con estado de React. Los visitantes pueden cambiar estructuras de diseño y tokens de espaciado directamente en el lienzo para ver cambios de CSS Grid en tiempo real en escritorio y móvil.",
                 role: "Herramienta frontend interactiva",
-                challenge:
+                problem:
                     "Las columnas de la rejilla y los tokens de espaciado son números abstractos: difíciles de juzgar hasta verlos cambiar un diseño real.",
-                solution:
-                    "Una herramienta en vivo con React: los visitantes cambian estructuras de diseño y tokens de espaciado directamente en el lienzo y ven cómo CSS Grid se actualiza al instante.",
+                architecture:
+                    "Una utilidad en React del lado del cliente integrada directamente en la página, que alterna entre los modos Editorial, Compacto y Expandido y actualiza en vivo las pistas de CSS Grid y los espacios.",
+                decisions:
+                    "Construida con estado puro de React y CSS Grid nativo sin librerías externas de interfaz, permitiendo inspeccionar al instante el comportamiento de las rejillas de escritorio y móvil dentro del lienzo.",
                 result:
-                    "Una utilidad funcional donde las rejillas de escritorio y móvil se pueden inspeccionar en tiempo real, en lugar de imaginarlas desde una especificación.",
+                    "Una utilidad frontend en vivo y funcional donde el diseño y el espaciado se inspeccionan en tiempo real en lugar de imaginarlos desde una especificación estática.",
             },
             "cyber-tools": {
                 title: "Cyber Tools — utilidades de seguridad en Python",
                 summary:
                     "Dos utilidades reales de seguridad en línea de comandos en Python, construidas y probadas localmente. Un verificador de contraseñas que mide la entropía y detecta información personal dentro de las contraseñas, y un escáner de puertos que examina los puertos comunes de un equipo. Ambas publicadas como código abierto en GitHub.",
                 role: "Herramientas de seguridad en Python",
-                challenge:
+                problem:
                     "Las contraseñas débiles y los puertos abiertos desconocidos son riesgos invisibles: la gente no los ve, así que los ignora.",
-                solution:
-                    "Dos utilidades de línea de comandos en Python: un verificador de contraseñas que mide la entropía y detecta información personal dentro de las contraseñas, y un escáner de puertos que examina los puertos comunes de un equipo.",
+                architecture:
+                    "Dos utilidades independientes de línea de comandos en Python construidas y probadas localmente en Ubuntu (WSL): un verificador de contraseñas que mide la entropía y detecta datos personales, y un escáner de puertos comunes en localhost (127.0.0.1).",
+                decisions:
+                    "Se mantuvieron ligeras en formato CLI con Python y las pruebas de escaneo se limitaron estrictamente al equipo local (127.0.0.1) para que sean transparentes, auditables y seguras como código abierto.",
                 result:
-                    "Salida real verificada: la contraseña obtuvo 7/7 FUERTE con 170.4 bits de entropía, y 12 puertos escaneados con 0 abiertos. Publicado como código abierto en GitHub.",
+                    "Salida local verificada: la contraseña obtuvo 7/7 STRONG con 170.4 bits de entropía, y 12 puertos escaneados con 0 abiertos. Ambas utilidades están publicadas como código abierto en GitHub.",
             },
         },
         capabilities: {

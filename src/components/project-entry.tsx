@@ -28,7 +28,7 @@ function ProjectText({ item }: { item: WorkItem }) {
             <p style={{ margin: "0 0 20px 0", fontSize: "0.95rem", lineHeight: 1.6, color: "var(--muted)" }}>
                 {strings.summary}
             </p>
-            {/* Case study — Challenge / Solution / Result, expandable per project */}
+            {/* Case study — Problem / Architecture / Technical Decisions / Verified Result */}
             <button
                 type="button"
                 onClick={() => setCaseOpen((v) => !v)}
@@ -54,37 +54,51 @@ function ProjectText({ item }: { item: WorkItem }) {
                 <div style={{ margin: "0 0 20px 0" }}>
                     {(
                         [
-                            ["challenge", strings.challenge],
-                            ["solution", strings.solution],
-                            ["result", strings.result],
+                            ["01", "problem", strings.problem],
+                            ["02", "architecture", strings.architecture],
+                            ["03", "decisions", strings.decisions],
+                            ["04", "result", strings.result],
                         ] as const
-                    ).map(([key, text], i) => (
-                        <div
-                            key={key}
-                            style={{
-                                borderTop: i === 0 ? "1px solid var(--border)" : undefined,
-                                borderBottom: "1px solid var(--border)",
-                                paddingTop: "12px",
-                                paddingBottom: "12px",
-                            }}
-                        >
-                            <p
+                    ).map(([num, key, text], i) => {
+                        const isResult = key === "result";
+                        return (
+                            <div
+                                key={key}
                                 style={{
-                                    margin: "0 0 6px 0",
-                                    fontFamily: "var(--font-geist-mono), monospace",
-                                    fontSize: "11px",
-                                    textTransform: "uppercase",
-                                    letterSpacing: "0.12em",
-                                    color: "#C6A15B",
+                                    borderTop: i === 0 ? "1px solid var(--border)" : undefined,
+                                    borderBottom: "1px solid var(--border)",
+                                    borderInlineStart: isResult ? "2px solid #C6A15B" : undefined,
+                                    paddingTop: "12px",
+                                    paddingBottom: "12px",
+                                    paddingInlineStart: isResult ? "12px" : undefined,
                                 }}
                             >
-                                {t.work.caseLabels[key]}
-                            </p>
-                            <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6, color: "var(--muted)" }}>
-                                {text}
-                            </p>
-                        </div>
-                    ))}
+                                <p
+                                    style={{
+                                        margin: "0 0 6px 0",
+                                        fontFamily: "var(--font-geist-mono), monospace",
+                                        fontSize: "11px",
+                                        fontWeight: isResult ? 600 : 500,
+                                        textTransform: "uppercase",
+                                        letterSpacing: "0.12em",
+                                        color: "#C6A15B",
+                                    }}
+                                >
+                                    {num} / {t.work.caseLabels[key]}
+                                </p>
+                                <p
+                                    style={{
+                                        margin: 0,
+                                        fontSize: "0.95rem",
+                                        lineHeight: 1.6,
+                                        color: isResult ? "var(--foreground)" : "var(--muted)",
+                                    }}
+                                >
+                                    {text}
+                                </p>
+                            </div>
+                        );
+                    })}
                 </div>
             )}
             <div style={{ borderTop: "1px solid var(--border)", paddingTop: "16px" }}>
